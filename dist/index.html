@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f9fc">
+  <meta name="description" content="A group vacation planner with private preferences and shared destination matches.">
+  <title>Group trip planner</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="shell">
+    <aside class="sidebar" aria-label="Workspace">
+      <a class="brand" href="#overview" data-section="overview">
+        <span class="brand-mark" data-icon="compass"></span><span data-app-name>Group trip planner</span>
+      </a>
+      <div class="side-content">
+        <div class="side-label">WORKSPACE</div>
+        <nav class="side-nav" aria-label="Main navigation">
+          <a class="nav-item active" href="#overview" data-section="overview" aria-current="page"><span data-icon="grid"></span>Overview</a>
+          <button class="nav-item" type="button" data-open="preferences"><span data-icon="clipboard"></span>My preferences</button>
+          <a class="nav-item" href="#destinations" data-section="destinations"><span data-icon="map"></span>Destinations</a>
+        </nav>
+        <div class="side-divider"></div>
+        <div class="side-label trips-label">YOUR TRIPS <button type="button" class="icon-button add-trip" data-open="create" aria-label="Create a trip" data-icon="plus"></button></div>
+        <nav id="trip-list" class="side-nav trip-list" aria-label="Your trips"></nav>
+      </div>
+      <div class="side-bottom">
+        <div class="demo-card"><span class="demo-icon" data-icon="flask"></span><div><strong>Prototype</strong><p>Saved in this browser</p></div></div>
+      </div>
+    </aside>
+    <div class="application">
+      <header class="topbar">
+        <div class="topbar-inner">
+          <div class="breadcrumbs"><span class="crumb-root">Trip planner</span><span class="crumb-separator" data-icon="chevron"></span><strong id="crumb-name">Summer Escape</strong></div>
+          <button class="button button-small button-outline" data-open="create" type="button"><span data-icon="plus"></span>New trip</button>
+        </div>
+      </header>
+      <main id="main" class="main">
+        <div id="overview" class="anchor"></div>
+        <section class="hero" aria-labelledby="trip-title">
+          <div class="hero-copy">
+            <span class="hero-label"><span data-icon="sun"></span><span id="trip-label">DEMO TRIP</span></span>
+            <h1 id="trip-title">Summer Escape</h1>
+            <p>Find a getaway that feels right for everyone.</p>
+            <button class="button button-white" data-open="preferences" type="button"><span data-icon="pencil"></span><span id="hero-action">Fill out my preferences</span></button>
+          </div>
+        </section>
+
+        <section class="summary" aria-label="Trip activity">
+          <article class="panel progress-panel">
+            <div class="panel-top">
+              <span class="tile-icon tile-blue" data-icon="users"></span>
+              <div><h2>Group responses</h2><p id="progress-caption">4 of 6 travelers have responded</p></div>
+              <span class="count" id="progress-count">4<span> / 6</span></span>
+            </div>
+            <div class="progress-track" id="progress-track" role="progressbar" aria-label="Group responses" aria-valuemin="0" aria-valuemax="6" aria-valuenow="4"><div id="progress-fill"></div></div>
+            <div class="panel-note"><span data-icon="shield"></span><span id="progress-note">Group members see shared results only.</span></div>
+          </article>
+          <article class="panel preference-panel">
+            <div class="panel-top">
+              <span class="tile-icon tile-peach" data-icon="clipboard"></span>
+              <div><h2>My preferences</h2><p id="preference-status">Your response is still open</p></div>
+              <span class="status" id="status"><span></span><span id="status-label">To do</span></span>
+            </div>
+            <div class="preference-footer">
+              <p id="preference-caption">Share your budget, dates, and trip interests.</p>
+              <button class="button text-button" data-open="preferences" type="button" id="preference-action">Start form</button>
+            </div>
+          </article>
+        </section>
+
+        <section id="destinations" class="destinations" aria-labelledby="destination-title">
+          <div class="section-heading">
+            <div><h2 id="destination-title">Destination matches</h2><p id="destination-caption">Example picks based on the demo group’s preferences.</p></div>
+            <label class="sort"><span class="sr-only">Sort destinations</span><span data-icon="sort" class="sort-icon"></span><select id="sort"><option value="match">Best match</option><option value="name">A to Z</option><option value="budget">Budget tier</option></select><span data-icon="down" class="sort-chevron"></span></label>
+          </div>
+          <div class="destination-grid" id="destination-grid"></div>
+        </section>
+        <footer class="footer"><span data-app-name></span><span>Group vacation planner</span></footer>
+      </main>
+    </div>
+  </div>
+
+  <dialog id="preferences-dialog" class="dialog" aria-labelledby="preferences-title">
+    <div class="dialog-heading">
+      <span class="tile-icon tile-blue" data-icon="clipboard"></span>
+      <button type="button" class="icon-button dismiss" data-close aria-label="Close preferences" data-icon="x"></button>
+      <h2 id="preferences-title">My preferences</h2>
+      <p id="preferences-subtitle">Pick what works for you. This prototype saves your choices in this browser.</p>
+    </div>
+    <form id="preferences-form">
+      <div class="form-body">
+        <label class="field"><strong>Maximum budget per person (USD)</strong>
+          <select name="budget" required><option value="">Choose a budget</option><option value="600">$600</option><option value="1000">$1,000</option><option value="1500">$1,500</option><option value="2200">$2,200</option><option value="3500">$3,500</option></select>
+        </label>
+        <fieldset><legend>Which months work for you?</legend><div class="choices months" id="month-options"></div></fieldset>
+        <fieldset><legend>What kind of trip sounds good?</legend><div class="choices" id="vibe-options"></div></fieldset>
+        <p class="form-error" id="preference-error" role="alert" hidden></p>
+      </div>
+      <div class="dialog-actions"><button type="button" class="button button-outline" data-close>Cancel</button><button class="button button-primary" type="submit">Save preferences</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="create-dialog" class="dialog compact" aria-labelledby="create-title">
+    <div class="dialog-heading">
+      <span class="tile-icon tile-blue" data-icon="map"></span><button type="button" class="icon-button dismiss" data-close aria-label="Close new trip form" data-icon="x"></button>
+      <h2 id="create-title">Create a trip</h2><p>Your trip will be saved in this browser.</p>
+    </div>
+    <form id="create-form">
+      <div class="form-body"><label class="field"><strong>Trip name</strong><input name="title" placeholder="e.g. Fall weekend away" required minlength="2" maxlength="65" autofocus></label></div>
+      <div class="dialog-actions"><button type="button" class="button button-outline" data-close>Cancel</button><button class="button button-primary" type="submit">Create trip</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="destination-dialog" class="dialog compact" aria-labelledby="detail-name">
+    <img id="detail-image" class="detail-image" width="640" height="390" alt="">
+    <div class="dialog-heading">
+      <button type="button" class="icon-button dismiss" data-close aria-label="Close destination details" data-icon="x"></button>
+      <div class="card-location" id="detail-country"></div>
+      <h2 id="detail-name"></h2><p id="detail-description"></p>
+    </div>
+    <div class="detail-content"><div id="detail-tags" class="card-tags"></div><p id="detail-budget"></p></div>
+    <div class="dialog-actions"><button type="button" class="button button-outline" data-close>Close</button></div>
+  </dialog>
+  <div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>
